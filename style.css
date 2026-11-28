@@ -50,3 +50,18 @@ body{font-size:1rem;line-height:1.55}
 .phrase-card .phrase-copy .japanese,.shadow-card .shadow-jp,.dialog-card .japanese,.live-phrase>span:first-child{font-size:clamp(1.375rem,6vw,1.625rem);line-height:1.45;overflow-wrap:anywhere}
 .phrase-card .phrase-copy .translation,.shadow-card .translation,.dialog-card .translation,.phrase-card .dialog-line-copy>span:first-child{font-size:clamp(1.125rem,4.8vw,1.3125rem);line-height:1.55;color:var(--ink)}
 
+/* Center the brand in the header independently from the logo and language control. */
+@media(max-width:699px){
+ .topbar{position:sticky;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;min-height:78px;padding:.5rem 0}
+ .brand-mark{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:1}
+ .brand-text{width:calc(100% - 120px);min-width:0;flex:none;align-items:center;text-align:center}
+ .brand-text strong,.brand-text span{width:100%;overflow-wrap:anywhere}
+ .topbar select{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:1;max-width:92px;padding-inline:7px}
+}
+@media(min-width:700px){
+ .topbar{display:flex}
+ .brand-mark,.topbar select{position:static;transform:none;max-width:none}
+ .brand-text{width:auto;flex:1;align-items:flex-start;text-align:left}
+ .brand-text strong,.brand-text span{width:auto}
+}
+
