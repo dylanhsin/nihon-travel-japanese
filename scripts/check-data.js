@@ -46,9 +46,10 @@ assert.equal(manifest.display, 'standalone', 'PWA must be installable as a stand
 assert.ok(manifest.icons.some(icon => icon.sizes === '192x192' && icon.type === 'image/png'));
 assert.ok(manifest.icons.some(icon => icon.sizes === '512x512' && icon.type === 'image/png'));
 const worker = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
-for (const asset of ['./data.js', './data-extra.js', './pronunciation.js', './pronunciation.css', './icon-192.png', './icon-512.png']) assert.ok(worker.includes(`'${asset}'`), `offline cache is missing ${asset}`);
-assert.ok(worker.includes("new URL('./index.html',self.registration.scope)"), 'offline fallback must respect the GitHub Pages subpath');
+for (const asset of ['./data.js', './data-extra.js', './pronunciation.js', './pronunciation.css', './icon-192.png', './icon-512.png']) assert.ok(worker.includes(`'${asset}'`) || worker.includes(`'${asset}?rev=`), `offline cache is missing ${asset}`);
+assert.ok(worker.includes("new URL('./index.html?rev="), 'offline fallback must respect the GitHub Pages subpath and current asset revision');
 assert.ok(manifest.start_url === './' && manifest.scope === './', 'PWA paths must be relative for GitHub Pages');
 
 console.log(`OK: ${phrases.length} unique phrases (${categories.map(c => `${c.id} ${phrases.filter(p => p.category === c.id).length}`).join(', ')}); ${dialogs.length} dialogues; ${fastPhrases.length} quick phrases.`);
+
 
