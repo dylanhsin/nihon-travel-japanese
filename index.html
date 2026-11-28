@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fffaf2" />
+  <meta name="description" content="旅行時就能直接開口的日語。韓文與繁體中文雙語日本旅遊日語學習。" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./style.css" />
+  <title>日本旅行日語</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><a href="#home" class="brand-mark" aria-label="Home">日</a><div class="brand-text"><strong id="brand-name"></strong><span id="brand-subtitle"></span></div><select id="language" aria-label="Language"><option value="zh">繁體中文</option><option value="ko">한국어</option></select></header>
+    <main id="app" aria-live="polite"></main>
+    <nav class="bottom-nav" id="nav"></nav>
+  </div>
+  <div id="toast" role="status" class="toast"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
