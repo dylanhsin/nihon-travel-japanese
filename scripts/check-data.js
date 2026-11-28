@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {categories, phrases, dialogs, fastPhrases} from '../data.js';
+import {japaneseToHangul} from '../pronunciation.js';
 
 assert.equal(categories.length, 10, 'expected all ten travel categories');
 assert.ok(phrases.length >= 300, `expected 300 phrases, got ${phrases.length}`);
@@ -35,13 +36,17 @@ for (const phrase of fastPhrases) {
     `quick phrase must point to the identical library record: ${phrase.ja}`
   );
 }
+assert.equal(japaneseToHangul('これはいくらですか。'), '코레와이쿠라데스카');
+assert.equal(japaneseToHangul('きっぷ'), '킷푸');
+assert.equal(japaneseToHangul('にほんご'), '니홍고');
+for (const phrase of phrases) assert.ok(japaneseToHangul(phrase.kana), `missing Hangul pronunciation for ${phrase.id}`);
 
 const manifest = JSON.parse(await readFile(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
 assert.equal(manifest.display, 'standalone', 'PWA must be installable as a standalone app');
 assert.ok(manifest.icons.some(icon => icon.sizes === '192x192' && icon.type === 'image/png'));
 assert.ok(manifest.icons.some(icon => icon.sizes === '512x512' && icon.type === 'image/png'));
 const worker = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
-for (const asset of ['./data.js', './data-extra.js', './icon-192.png', './icon-512.png']) assert.ok(worker.includes(`'${asset}'`), `offline cache is missing ${asset}`);
+for (const asset of ['./data.js', './data-extra.js', './pronunciation.js', './pronunciation.css', './icon-192.png', './icon-512.png']) assert.ok(worker.includes(`'${asset}'`), `offline cache is missing ${asset}`);
 assert.ok(worker.includes("new URL('./index.html',self.registration.scope)"), 'offline fallback must respect the GitHub Pages subpath');
 assert.ok(manifest.start_url === './' && manifest.scope === './', 'PWA paths must be relative for GitHub Pages');
 
