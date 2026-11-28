@@ -1,5 +1,11 @@
-.ko-pronunciation{display:block;margin-top:3px;color:#71866d;font-size:11px;line-height:1.55;word-break:keep-all}
-.ko-pronunciation b{font-size:10px;font-weight:700;color:#81927a}
+.ko-pronunciation{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:7px;color:#365a3f;font-size:27px;line-height:1.35;font-weight:800;letter-spacing:-.035em;word-break:keep-all}
+.ko-pronunciation-label{font-size:11px;line-height:1.45;font-weight:700;letter-spacing:0;color:#81927a}
+.ko-pronunciation strong{font-size:27px;line-height:1.35;font-weight:800;color:#365a3f}
+.dialog-line .ko-pronunciation{font-size:16px;line-height:1.4;margin-top:4px}
+.dialog-line .ko-pronunciation strong{font-size:16px}
 .dialog-line-copy{display:flex;flex:1;flex-direction:column;gap:2px;min-width:0}
 .dialog-line-copy>span{line-height:1.45}
-.live-phrase>.ko-pronunciation{margin-top:5px;font-size:12px}
+.live-phrase>.ko-pronunciation{margin-top:6px;font-size:25px;line-height:1.3}
+.live-phrase>.ko-pronunciation strong{font-size:25px}
+@media(max-width:480px){.phrase-card .ko-pronunciation,.shadow-card .ko-pronunciation,.dialog-card .ko-pronunciation{font-size:25px}.phrase-card .ko-pronunciation strong,.shadow-card .ko-pronunciation strong,.dialog-card .ko-pronunciation strong{font-size:25px}}
+
