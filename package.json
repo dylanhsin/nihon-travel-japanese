@@ -7,6 +7,6 @@
     "dev": "node server.js",
     "start": "node server.js",
     "test": "npm run check",
-    "check": "node --check app.js && node --check data.js && node --check data-extra.js && node --check server.js && node scripts/check-data.js"
+    "check": "node --check app.js && node --check pronunciation.js && node --check data.js && node --check data-extra.js && node --check server.js && node scripts/check-data.js"
   }
 }
