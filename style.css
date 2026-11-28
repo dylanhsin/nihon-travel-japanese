@@ -54,9 +54,9 @@ body{font-size:1rem;line-height:1.55}
 @media(max-width:699px){
  .topbar{position:sticky;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;min-height:78px;padding:.5rem 0}
  .brand-mark{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:1}
- .brand-text{width:calc(100% - 120px);min-width:0;flex:none;align-items:center;text-align:center}
+ .brand-text{width:calc(100% - 156px);min-width:0;flex:none;align-items:center;text-align:center}
  .brand-text strong,.brand-text span{width:100%;overflow-wrap:anywhere}
- .topbar select{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:1;max-width:92px;padding-inline:7px}
+ .topbar select{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:1;width:78px;max-width:78px;padding-inline:4px;font-size:.75rem}
 }
 @media(min-width:700px){
  .topbar{display:flex}
