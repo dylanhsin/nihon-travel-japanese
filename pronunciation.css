@@ -1,0 +1,5 @@
+.ko-pronunciation{display:block;margin-top:3px;color:#71866d;font-size:11px;line-height:1.55;word-break:keep-all}
+.ko-pronunciation b{font-size:10px;font-weight:700;color:#81927a}
+.dialog-line-copy{display:flex;flex:1;flex-direction:column;gap:2px;min-width:0}
+.dialog-line-copy>span{line-height:1.45}
+.live-phrase>.ko-pronunciation{margin-top:5px;font-size:12px}
