@@ -1,4 +1,4 @@
-.ko-pronunciation{display:flex;flex-direction:column;align-items:flex-start;gap:.12em;margin-block-start:.45rem;max-inline-size:100%;min-inline-size:0;color:#365a3f;font-size:clamp(1.625rem,7vw,2rem);line-height:1.25;font-weight:800;letter-spacing:-.025em;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.ko-pronunciation{display:flex;flex-direction:column;align-items:flex-start;gap:.12em;margin-block-start:.45rem;max-inline-size:100%;min-inline-size:0;color:#365a3f;font-size:clamp(1.625rem,7.5vw,2rem);line-height:1.25;font-weight:800;letter-spacing:-.025em;white-space:normal;overflow-wrap:anywhere;word-break:normal}
 .ko-pronunciation-label{font-size:clamp(.875rem,3.7vw,1rem);line-height:1.4;font-weight:700;letter-spacing:0;color:#81927a}
 .ko-pronunciation strong{display:block;max-inline-size:100%;min-inline-size:0;font-size:inherit;line-height:inherit;font-weight:800;color:#365a3f;overflow-wrap:anywhere;word-break:normal}
 .dialog-line .ko-pronunciation{font-size:clamp(.875rem,3.7vw,1rem);line-height:1.4;margin-top:.25rem}
