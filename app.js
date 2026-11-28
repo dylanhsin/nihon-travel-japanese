@@ -13,7 +13,32 @@ const t=k=>T[state.lang][k]||k, tr=p=>p[state.lang];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cat=id=>categories.find(c=>c.id===id);
 function pronunciationGuide(kana){return state.lang==='ko'?`<div class="ko-pronunciation"><span class="ko-pronunciation-label">${t('pronunciation')}:</span><strong>${esc(japaneseToHangul(kana))}</strong></div>`:'';}
-function speak(text,rate=1){if(!('speechSynthesis'in window)){toast(state.lang==='zh'?'此裝置沒有提供語音合成功能。':'이 기기에서 음성 합성을 사용할 수 없어요.');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=rate;const voices=speechSynthesis.getVoices();u.voice=voices.find(v=>v.lang?.toLowerCase()==='ja-jp')||voices.find(v=>v.lang?.toLowerCase().startsWith('ja'))||null;speechSynthesis.speak(u);}
+let activeUtterance=null,speechRequest=0,speechStartTimer;
+function speak(text,rate=1){
+ const synth=window.speechSynthesis,Utterance=window.SpeechSynthesisUtterance;
+ if(!synth||!Utterance){toast(state.lang==='zh'?'此裝置沒有提供日語語音播放功能。':'이 기기에서는 일본어 음성 재생을 지원하지 않아요.');return;}
+ const request=++speechRequest;
+ window.clearTimeout(speechStartTimer);
+ synth.cancel();
+ // Android Chrome may leave the speech queue paused after canceling a previous utterance.
+ synth.resume();
+ const utterance=new Utterance(String(text));
+ utterance.lang='ja-JP';
+ utterance.rate=Math.max(.5,Math.min(1.2,Number(rate)||1));
+ utterance.pitch=1;
+ utterance.volume=1;
+ const voices=synth.getVoices();
+ const japaneseVoice=voices.find(v=>v.lang?.toLowerCase()==='ja-jp')||voices.find(v=>v.lang?.toLowerCase().startsWith('ja'));
+ if(japaneseVoice)utterance.voice=japaneseVoice;
+ activeUtterance=utterance;
+ utterance.onstart=()=>{if(request!==speechRequest)return;};
+ const finish=()=>{if(request===speechRequest)activeUtterance=null;};
+ utterance.onend=finish;
+ utterance.onerror=event=>{if(request!==speechRequest)return;finish();if(!['canceled','interrupted'].includes(event.error))toast(state.lang==='zh'?'日語語音播放失敗，請再點一次播放。':'일본어 음성을 재생하지 못했어요. 다시 눌러 주세요.');};
+ // A short task boundary after cancel reliably clears stale Android utterances; the reference above
+ // keeps the new utterance alive until the browser fires its terminal event.
+ speechStartTimer=window.setTimeout(()=>{if(request===speechRequest&&activeUtterance===utterance){synth.resume();synth.speak(utterance);}},30);
+}
 let toastTimer;function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
 function markLearned(id){const list=learned();if(!list.includes(id)){list.push(id);localStorage.setItem('tabi-learned',JSON.stringify(list));}let rec=todayCount();if(rec.date!==today())rec={date:today(),ids:[]};if(!rec.ids.includes(id))rec.ids.push(id);localStorage.setItem('tabi-today',JSON.stringify(rec));}
 function play(p,rate=1){speak(p.ja,rate);markLearned(p.id);}
